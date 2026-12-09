@@ -20,8 +20,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Extract project
         run: unzip NotePlus-Android-Project.zip -d project
+
+      - name: Fix Java and Kotlin target
+        run: |
+          sed -i '/compileSdk = 35/a\    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = "17" }' project/app/build.gradle.kts
 
       - name: Build debug APK
         working-directory: project
