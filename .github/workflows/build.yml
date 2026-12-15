@@ -22,7 +22,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip NotePlus-Android-Project.zip -d project
+        run: unzip NotePlus-Android-Project-Final.zip -d project
 
       - name: Fix Java and Kotlin target
         run: |
